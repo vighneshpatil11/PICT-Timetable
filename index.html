@@ -3,277 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PICT Timetable – never miss or mix up a class</title>
-<meta name="description" content="A free Android app for PICT students. Enter your roll number and see your next class, room and lab batch at a glance.">
-<meta name="theme-color" content="#0E1330">
-<meta property="og:title" content="PICT Timetable">
-<meta property="og:description" content="Never be late. Never go to the wrong class. Free Android app for PICT students.">
+<title>PICT Timetable v3.1 – Live Timetable, Announcements &amp; Resources</title>
+<meta name="description" content="PICT Timetable v3.1 for PICT F.Y. B.Tech students. Live timetable updates, announcements, class assignments, teacher finder, and 5 themes.">
+<meta name="theme-color" content="#090B0F">
+<meta property="og:title" content="PICT Timetable v3.1">
+<meta property="og:description" content="Live timetable updates, announcements, class assignments, and 5 themes. Free Android app for PICT F.Y. B.Tech.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0E24;--bg2:#10163A;--card:#151C46;--line:#27306A;--text:#EEF1FF;--mute:#A3ABD6;--blue:#5B7CFF;--amber:#FFB74D;--r:22px}
+:root{
+  --bg:#090B0F;
+  --bg2:#0F131C;
+  --card:#141925;
+  --line:#252D3F;
+  --text:#EEF1F8;
+  --mute:#9CA6C2;
+  --blue:#8EA7FF;
+  --amber:#FFB74D;
+  --warn-bg:#2A191B;
+  --warn-line:#7D363E;
+  --warn-text:#FFD6DA;
+  --r:18px;
+}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font:400 17px/1.6 Figtree,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.08;letter-spacing:-.02em}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:400 16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em}
 a{color:inherit}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-section{padding:84px 0}
-h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin-bottom:14px}
-.lead{color:var(--mute);max-width:560px;margin-bottom:38px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1A1200;font-weight:600;text-decoration:none;padding:16px 26px;border-radius:999px;font-size:17px;transition:transform .15s,box-shadow .15s;box-shadow:0 10px 30px -10px rgba(255,183,77,.6)}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
-nav{position:sticky;top:0;z-index:20;background:rgba(10,14,36,.8);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font:800 18px 'Bricolage Grotesque',sans-serif;text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:9px}
-nav a.s{font-size:15px;color:var(--mute);text-decoration:none;margin-left:22px}
-@media(max-width:700px){nav a.s{display:none}}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4.5vw,42px);font-weight:800;margin-bottom:12px}
+.lead{color:var(--mute);max-width:580px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1A1200;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:12px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(9,11,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px 'Bricolage Grotesque',sans-serif;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand small{font:500 13px Figtree,sans-serif;color:var(--mute)}
+.nav-links{display:flex;align-items:center;gap:22px}
+nav a.s{font-size:14.5px;color:var(--mute);text-decoration:none}
+nav a.s:hover{color:var(--text)}
+@media(max-width:740px){.nav-links{display:none}}
+
+/* update banner */
+.update-strip{background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.update-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.pill-new{display:inline-block;background:var(--blue);color:#08142F;font-weight:700;font-size:12px;padding:3px 10px;border-radius:8px;margin-right:8px}
+
 /* hero */
-.hero{padding:56px 0 70px;background:radial-gradient(900px 500px at 85% 0,rgba(91,124,255,.28),transparent 60%)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero{padding:52px 0 64px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(42px,8vw,76px);font-weight:800}
-.hero p{color:var(--mute);font-size:19px;margin:20px 0 30px;max-width:480px}
+.hero h1{font-size:clamp(38px,7vw,66px);font-weight:800}
+.hero .sub{color:var(--mute);font-size:18px;margin:16px 0 24px;max-width:510px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.meta{margin-top:16px;font-size:14px;color:var(--mute)}
-.meta b{color:var(--text);font-weight:600}
-.phone{width:min(300px,78vw);margin:auto;background:#05070F;border:2px solid #2A3370;border-radius:40px;padding:14px;box-shadow:0 40px 80px -30px rgba(91,124,255,.55);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.screen{background:#090B0F;border-radius:28px;padding:18px 14px 16px}
+
+/* uninstall warning box */
+.warn-box{
+  margin-top:20px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-line);
+  color:var(--warn-text);
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:14.5px;
+  max-width:520px;
+}
+.warn-box strong{display:block;font-size:15px;margin-bottom:2px}
+
+/* phone mockup */
+.phone{width:min(300px,82vw);margin:auto;background:#05070B;border:1.5px solid var(--line);border-radius:36px;padding:12px}
+.screen{background:var(--bg);border-radius:26px;padding:16px 14px}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.hd b{font:800 18px 'Bricolage Grotesque',sans-serif}.hd i{font-style:normal;font-size:11px;background:#1C2650;padding:5px 10px;border-radius:99px;color:#C9D3FF}
-.next{background:#27375F;border-radius:22px;padding:16px}
-.next small{color:#B7C4F0;font-size:11px;letter-spacing:.04em}
-.next h3{font-size:34px;font-weight:800;margin:6px 0 0;display:flex;align-items:center;gap:8px}
-.lab{font:700 10px/1 Figtree;color:var(--amber);border:1px solid rgba(255,183,77,.7);background:rgba(255,183,77,.18);padding:3px 6px;border-radius:6px;letter-spacing:.05em}
-.next p{font-size:13px;color:#D6DEFF;margin:2px 0 12px}
-.pill{display:inline-block;background:#3A4C7E;font-size:12px;padding:7px 12px;border-radius:99px}
+.hd b{font:800 17px 'Bricolage Grotesque',sans-serif}
+.hd i{font-style:normal;font-size:11px;background:#24345E;padding:4px 10px;border-radius:8px;color:#DCE5FF;font-weight:600}
+.next{background:#24345E;border:1px solid #3D528C;border-radius:18px;padding:15px}
+.next small{color:#DCE5FF;font-size:12px;font-weight:600}
+.next h3{font-size:30px;font-weight:800;margin:4px 0 2px;display:flex;align-items:center;gap:8px;color:#fff}
+.lab{font:600 11px/1 Figtree;color:var(--amber);border:1px solid rgba(255,183,77,.65);background:rgba(255,183,77,.15);padding:3px 7px;border-radius:6px}
+.next p{font-size:13px;color:#DCE5FF;margin:2px 0 12px}
+.pill{display:inline-block;background:rgba(255,255,255,.14);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;color:#fff}
 .row{display:flex;gap:10px;margin-top:10px;align-items:center}
-.row span{font-size:11px;color:#8D97C6;width:38px}
-.row div{flex:1;background:#10142A;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
-.row div em{display:block;font-style:normal;font-weight:400;font-size:11px;color:#8D97C6}
-/* features */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
-.f h3{font-size:21px;font-weight:600;margin-bottom:8px}.f p{color:var(--mute);font-size:15.5px}
-.f .ic{font-size:26px;margin-bottom:12px}
-.alt{background:var(--bg2)}
+.row span{font-size:11.5px;color:var(--mute);width:40px;font-variant-numeric:tabular-nums}
+.row div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600}
+.row div em{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:var(--mute)}
+
+/* bento / what's new */
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.span-6{grid-column:span 6}
+.span-4{grid-column:span 4}
+@media(max-width:860px){.span-6,.span-4{grid-column:span 12}}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:rgba(142,167,255,.12);padding:3px 9px;border-radius:6px;margin-bottom:10px}
+.card h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+
 /* screenshots */
-.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 24px;margin:0 -22px}
-.shot{flex:0 0 220px;scroll-snap-align:center;background:#05070F;border:2px solid #2A3370;border-radius:30px;padding:9px}
-.shot .in{aspect-ratio:9/19.5;border-radius:22px;background:linear-gradient(160deg,#1B2A5E,#0E1330);display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:13px;text-align:center}
+.shot-wrap{position:relative}
+.shots{display:flex;overflow:hidden;scroll-behavior:smooth;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 100%;min-width:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+.shot{width:min(300px,82vw);background:#05070B;border:1.5px solid var(--line);border-radius:28px;padding:9px}
+.shot .in{aspect-ratio:9/19.5;border-radius:20px;background:var(--bg2);overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .cap{text-align:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.shot-arrow{position:absolute;top:45%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:26px;cursor:pointer;display:grid;place-items:center}
+.shot-arrow.left{left:4px}.shot-arrow.right{right:4px}
+
 /* steps */
-.steps{counter-reset:s;display:grid;gap:14px;max-width:640px}
-.step{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:800 18px 'Bricolage Grotesque'}
-.step h3{font-size:19px;font-weight:600}.step p{color:var(--mute);font-size:15.5px}
-.ex{margin-top:26px;max-width:640px;border:1px dashed var(--line);border-radius:var(--r);padding:20px 22px;color:var(--mute);font-size:15.5px}
-.ex code{color:var(--amber);font-weight:600}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#08142F;font:800 16px 'Bricolage Grotesque';margin-bottom:12px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.step p{color:var(--mute);font-size:14.5px}
+
 /* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;max-width:720px}
-summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
-summary::after{content:"+";color:var(--amber);font-size:22px;line-height:1;transition:transform .2s}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;max-width:760px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--amber);font-size:20px;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 22px 20px;color:var(--mute);font-size:15.5px}
-/* trust + support */
+details p{padding:0 20px 18px;color:var(--mute);font-size:15px}
+
+/* footer & bottom bar */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.box h3{font-size:22px;margin-bottom:10px}.box p,.box li{color:var(--mute);font-size:15.5px}.box ul{padding-left:18px}
-.hash{display:block;margin-top:12px;font:13px/1.4 ui-monospace,monospace;word-break:break-all;background:#0A0E24;padding:10px 12px;border-radius:10px;color:#C9D3FF}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.links .btn{padding:12px 20px;font-size:15px}
-footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--mute);font-size:14px}
+.hash{display:block;margin-top:12px;font:12.5px/1.4 ui-monospace,monospace;word-break:break-all;background:var(--bg);border:1px solid var(--line);padding:10px 12px;border-radius:10px;color:#DCE5FF}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:34px 0 100px;color:var(--mute);font-size:14px}
 footer p+p{margin-top:8px;max-width:640px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,14,36,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(9,11,15,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none}
 .bar .btn{width:100%;justify-content:center}
-@media(max-width:700px){.bar{display:block}}
-.shot-wrap{position:relative}
-
-.shots{
-  display:flex;
-  overflow:hidden;
-  gap:0;
-  scroll-behavior:smooth;
-  scroll-snap-type:x mandatory;
-}
-
-.shots figure{
-  flex:0 0 100%;
-  min-width:100%;
-  scroll-snap-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-
-.shot{
-  width:min(320px,85vw);
-  flex:none;
-}
-
-.shot-arrow{
-  position:absolute;
-  top:45%;
-  transform:translateY(-50%);
-  z-index:5;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:rgba(10,14,36,.9);
-  color:var(--text);
-  font-size:32px;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-}
-
-.shot-arrow.left{left:4px}
-.shot-arrow.right{right:4px}
+@media(max-width:740px){.bar{display:block}}
 </style>
 </head>
 <body>
+
+<div class="update-strip">
+  <div class="wrap">
+    <div><span class="pill-new">v3.1 Out Now</span> Live timetable sync, announcements, class assignments &amp; 5 themes.</div>
+    <a href="#whats-new" style="color:var(--blue);font-weight:600;text-decoration:none;">See what's new</a>
+  </div>
+</div>
+
 <nav><div class="wrap">
-  <a class="brand" href="#top"><img src="logo.png" alt="">PICT Timetable <small>by Vighnesh Patil IT FY8</small></a>
-  <div><a class="s" href="#features">Features</a><a class="s" href="#install">Install</a><a class="s" href="#faq">FAQ</a></div>
+  <a class="brand" href="#top"><img src="logo.png" alt="">PICT Timetable <small>by Vighnesh Patil</small></a>
+  <div class="nav-links">
+    <a class="s" href="#whats-new">What's New</a>
+    <a class="s" href="#screens">Screens</a>
+    <a class="s" href="#install">Install</a>
+    <a class="s" href="#faq">FAQ</a>
+  </div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Your next class, before you ask.</h1>
-    <p>Enter your roll number once. PICT Timetable shows what's next, where it is, and which lab batch you're in. No more scrolling through screenshots.</p>
+    <h1>Your timetable, always up to date.</h1>
+    <p class="sub">Built for PICT F.Y. B.Tech. Enter your roll number once to get your division, lab batch, live class countdowns, announcements, and assignments.</p>
     <div class="cta">
-      <a class="btn dl" href="#">⬇ Download for Android</a>
-      <a class="btn ghost" href="#install">How to install</a>
+      <a class="btn dl" href="#">Download v3.1 APK</a>
+      <a class="btn ghost" href="#install">Install guide</a>
+    </div>
+    <div class="warn-box">
+      <strong>Updating from an older version (v2.x)?</strong>
+      You must uninstall the old PICT Timetable app first before installing v3.1, otherwise Android will show "App not installed".
     </div>
   </div>
   <div class="phone" aria-label="App preview"><div class="screen">
     <div class="hd"><b>PICT Timetable</b><i>Batch B8</i></div>
     <div class="next">
-      <small>NEXT DAY · Wednesday</small>
-      <h3>SS F-202 <span class="lab">LAB</span></h3>
-      <p>Soft Skills Lab · 9:00 – 10:00 AM</p>
+      <small>Next class (Wednesday)</small>
+      <h3>SS F-202 <span class="lab">Lab</span></h3>
+      <p>Soft Skills Lab, 09:00 – 10:00</p>
       <span class="pill" id="count">Starts in 10 h 36 min</span>
     </div>
-    <div class="row"><span>9:00<br>AM</span><div>EG F1-207<em>Engineering Graphics</em></div></div>
-    <div class="row"><span>10:00<br>AM</span><div>ESE F1-207<em>Environment and Sustainable Eng.</em></div></div>
+    <div class="row"><span>09:00</span><div>EG F1-207<em>Engineering Graphics</em></div></div>
+    <div class="row"><span>10:00</span><div>ESE F1-207<em>Environment &amp; Sustainable Eng.</em></div></div>
   </div></div>
 </div></header>
 
-<section id="features"><div class="wrap">
-  <h2>Built for the way you actually check your timetable</h2>
-  <p class="lead">One glance on the lock-screen shortcut, home card, or a notification. That's all it should take.</p>
-  <div class="grid">
-    <div class="f"><div class="ic">🎓</div><h3>Just your roll number</h3><p>Get your division and lab batch in seconds, plus a read-only View another batch tool in More.</p></div>
-    <div class="f"><div class="ic">🔄</div><h3>Live timetable updates</h3><p>Updated schedules, rooms, and academic calendar sync automatically while staying offline-first.</p></div>
-    <div class="f"><div class="ic">📢</div><h3>Announcements &amp; tasks</h3><p>Targeted announcements, class-wide assignments, and your own personal planner and reminders.</p></div>
-    <div class="f"><div class="ic">🗂️</div><h3>Resources &amp; syllabus</h3><p>Save course-wise links, notes, and files on your phone, or browse moderated community resources.</p></div>
-    <div class="f"><div class="ic">📍</div><h3>Find my teacher</h3><p>See which room a teacher is currently in, or their office and next class when they are free.</p></div>
-    <div class="f"><div class="ic">🎨</div><h3>5 themes &amp; reminders</h3><p>Midnight, Obsidian, Ivory, Porcelain, and For Her themes, plus class and deadline reminders.</p></div>
+<section class="alt" id="whats-new"><div class="wrap">
+  <h2>What's new in v3.1</h2>
+  <p class="lead">Everything from v2.1 — now with live updates, class-wide coordination, and a refreshed UI.</p>
+  <div class="bento">
+    <div class="card span-6">
+      <span class="tag">Live Sync</span>
+      <h3>Online Timetable &amp; Calendar Updates</h3>
+      <p>When the college changes slots, rooms, or holidays, your timetable updates automatically in the background — while keeping bundled data as an offline fallback.</p>
+    </div>
+    <div class="card span-6">
+      <span class="tag">Inbox &amp; Pop-ups</span>
+      <h3>Targeted Announcements</h3>
+      <p>Important notices for everyone, your division, or your lab batch appear in your Announcements inbox and as one-time start-up pop-ups.</p>
+    </div>
+    <div class="card span-4">
+      <span class="tag">Plan Tab</span>
+      <h3>Class-Wide Assignments</h3>
+      <p>Add assignments published for your division or batch with one tap. Deadlines and reminders sync while your completion status stays private.</p>
+    </div>
+    <div class="card span-4">
+      <span class="tag">Community</span>
+      <h3>Shared Subject Resources</h3>
+      <p>Browse admin-approved notes and links per subject, suggest helpful resources, or keep your own files and links locally on your phone.</p>
+    </div>
+    <div class="card span-4">
+      <span class="tag">Tools &amp; Themes</span>
+      <h3>Browse Batches &amp; 5 Themes</h3>
+      <p>Preview any division's timetable in More → View another batch without changing your roll number, and switch between Midnight, Obsidian, Ivory, Porcelain, and For Her.</p>
+    </div>
   </div>
 </div></section>
 
-<div class="shot-wrap">
-  <button class="shot-arrow left" onclick="moveShots(-1)">‹</button>
-
-  <div class="shots" id="shots">
-    <figure><div class="shot"><div class="in"><img src="home.png" alt="Home screen"></div></div><figcaption class="cap">Home</figcaption></figure>
-    <figure><div class="shot"><div class="in"><img src="timetable.png" alt="Timetable screen"></div></div><figcaption class="cap">Timetable</figcaption></figure>
-    <figure><div class="shot"><div class="in"><img src="subjects.png" alt="Subjects screen"></div></div><figcaption class="cap">Subjects</figcaption></figure>
-    <figure><div class="shot"><div class="in"><img src="settings.png" alt="Settings screen"></div></div><figcaption class="cap">Settings</figcaption></figure>
+<section id="screens"><div class="wrap">
+  <h2>Inside the app</h2>
+  <p class="lead">Clean dark-first screens with live countdowns, timelines, teacher lookup, and syllabus.</p>
+  <div class="shot-wrap">
+    <button class="shot-arrow left" onclick="moveShots(-1)" aria-label="Previous screenshot">‹</button>
+    <div class="shots" id="shots">
+      <figure><div class="shot"><div class="in"><img src="home.png" alt="Home screen"></div></div><figcaption class="cap">Home</figcaption></figure>
+      <figure><div class="shot"><div class="in"><img src="timetable.png" alt="Timetable screen"></div></div><figcaption class="cap">Timetable</figcaption></figure>
+      <figure><div class="shot"><div class="in"><img src="subjects.png" alt="Subjects screen"></div></div><figcaption class="cap">Subjects</figcaption></figure>
+      <figure><div class="shot"><div class="in"><img src="settings.png" alt="Settings screen"></div></div><figcaption class="cap">More &amp; Settings</figcaption></figure>
+    </div>
+    <button class="shot-arrow right" onclick="moveShots(1)" aria-label="Next screenshot">›</button>
   </div>
-
-  <button class="shot-arrow right" onclick="moveShots(1)">›</button>
-</div> 
-<section><div class="wrap">
-  <h2>Set up in under a 10 seconds</h2>
-  <p class="lead">No account, no login.</p>
-  <div class="steps">
-    <div class="step"><div><h3>Enter your roll number</h3><p>Check it carefully — it cannot be changed later (you can still preview other batches in More → View another batch).</p></div></div>
-    
-    <div class="step"><div><h3>That's it</h3><p>Open the app and your day is ready.</p></div></div>
-  </div>
-  
 </div></section>
 
 <section class="alt" id="install"><div class="wrap">
-  <h2>Installing on Android</h2>
-  <p class="lead">The app isn't on the Play Store, so Android will ask you to allow the install once.</p>
+  <h2>How to install v3.1</h2>
+  <p class="lead">Follow these steps so the update installs cleanly on Android 8.0 and above.</p>
   <div class="steps">
-    <div class="step"><div><h3>Download the APK</h3><p>Tap Download above. If Chrome warns about the file, choose Download anyway.</p></div></div>
-    <div class="step"><div><h3>Open the file</h3><p>Tap the downloaded file. When asked, allow Chrome (or your Files app) to install apps.</p></div></div>
-    <div class="step"><div><h3>Tap Install</h3><p>Open the app and enter your roll number.</p></div></div>
+    <div class="step">
+      <h3>Uninstall the old app first</h3>
+      <p>If you have an older version (v2.x) installed, uninstall it first before opening the new APK.</p>
+    </div>
+    <div class="step">
+      <h3>Download &amp; install v3.1</h3>
+      <p>Tap <b>Download v3.1 APK</b> above. Allow your browser or Files app to install unknown apps if prompted.</p>
+    </div>
+    <div class="step">
+      <h3>Enter your roll number</h3>
+      <p>Check your roll number carefully — it locks to your device so you can preview other batches in More without affecting it.</p>
+    </div>
   </div>
-  <p class="meta" style="margin-top:18px">Seeing "App not installed"? Uninstall any older copy first, then try again.</p>
 </div></section>
 
 <section id="faq"><div class="wrap">
   <h2>Questions</h2>
   <p class="lead">&nbsp;</p>
-  <details><summary>Is it safe?</summary><p>Yes. The app has no account or login. Only download it from this page or the GitHub Releases page. The file's SHA-256 checksum is listed below so you can verify it.</p></details>
-  <details><summary>Why isn't it on the Play Store?</summary><p>It's a small student-made utility shared directly. Releases on GitHub keep it free and quick to update.</p></details>
-  <details><summary>Is this an official PICT app?</summary><p>No. It's an individual creation and is not affiliated with PICT in any manner. It's just a utility tool.</p></details>
-  <details><summary>Does it work on Android 10?</summary><p>Yes. It supports Android 8.0 and above, and has been tested on Android 10.</p></details>
-  <details><summary>Is there an iPhone version?</summary><p>Not at the moment. It's Android only.</p></details>
+  <details><summary>Why do I need to uninstall the old app?</summary><p>v3.1 is a major upgrade with Firebase live sync and updated packaging. Uninstalling the older v2.x app first prevents "App not installed" conflicts.</p></details>
   <details><summary>Does it need internet?</summary><p>It works fully offline with the built-in timetable. Internet is used to sync live timetable updates, announcements, class assignments, and moderated community resources, and to log your roll number and open count.</p></details>
   <details><summary>Can I check another batch's timetable?</summary><p>Yes. Open More → View another batch to preview any division and batch without changing your roll number.</p></details>
+  <details><summary>Is this an official PICT app?</summary><p>No. It is an independent student-made utility and is not affiliated with PICT in any manner.</p></details>
   <details><summary>My class or room looks wrong. What do I do?</summary><p>Tap More → Check for update first to fetch the latest timetable. If it still looks wrong, use Creator → Feedback inside the app.</p></details>
-  <details><summary>How do I update?</summary><p>Download the newest APK from this page and install it over the old one. Your settings stay.</p></details>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <div class="two">
-    <div class="box"><h3>Verify your download</h3>
-      <p>Compare this checksum with your file's SHA-256 before installing.</p>
-      <code class="hash" id="sha">b65a71679a42540b1448441a3d0f4f974be711aa05f4b39e16e6597a999f6c43</code></div>
-    <div class="box"><h3>Support the creator</h3>
+    <div class="card">
+      <h3>Verify your download</h3>
+      <p>Compare this SHA-256 checksum with <code>PICTTimetable.apk</code> before installing.</p>
+      <code class="hash" id="sha">b65a71679a42540b1448441a3d0f4f974be711aa05f4b39e16e6597a999f6c43</code>
+    </div>
+    <div class="card">
+      <h3>Support the creator</h3>
       <p>Free and student-built. If it saves you a late walk into class, a coffee helps a lot.</p>
       <div class="links">
-        <a class="btn" id="coffee" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        <a class="btn" id="coffee" href="#" target="_blank" rel="noopener">Buy me a coffee</a>
         <a class="btn ghost" id="insta" href="#" target="_blank" rel="noopener">Instagram</a>
         <a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener">GitHub</a>
-      </div></div>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>Made by Vighnesh Patil · IT FY8</p>
-  <p>This app is an individual creation and is not affiliated with PICT college in any manner. It is a utility tool. For your security, only download the app from this page or GitHub.</p>
+  <p>Made by Vighnesh Patil, IT FY8</p>
+  <p>This app is an individual creation and is not affiliated with PICT college in any manner. For your security, only download the app from this page or GitHub.</p>
 </div></footer>
 
-<div class="bar"><a class="btn dl" href="#">⬇ Download for Android</a></div>
+<div class="bar"><a class="btn dl" href="#">Download v3.1 APK (Uninstall old first)</a></div>
 
 <script>
-// ===== EDIT THESE =====
 const CFG = {
   user: "vighneshpatil11",
   repo: "PICT-Timetable",
-  apk: "PICTTimetable.apk",          // file name you upload to the GitHub Release
-  coffee: "https://buymeacoffee.com/vighnesh11",                         // e.g. https://buymeacoffee.com/yourname
-  instagram: "https://instagram.com/__vighneshpatil__"                       // e.g. https://instagram.com/yourid
+  apk: "PICTTimetable.apk",
+  coffee: "https://buymeacoffee.com/vighnesh11",
+  instagram: "https://instagram.com/__vighneshpatil__"
 };
-// ======================
 const base = `https://github.com/${CFG.user}/${CFG.repo}`;
 document.querySelectorAll(".dl").forEach(a => a.href = "https://raw.githubusercontent.com/vighneshpatil11/PICT-Timetable/refs/heads/main/PICTTimetable.apk");
 const setLink = (id, url) => { const el = document.getElementById(id); url ? el.href = url : el.style.display = "none"; };
 setLink("coffee", CFG.coffee); setLink("insta", CFG.instagram); setLink("gh", base);
 
-fetch(`https://api.github.com/repos/${CFG.user}/${CFG.repo}`)
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(d => {
-    document.getElementById("ver").textContent = d.tag_name || "Latest version";
-    const a = (d.assets || []).find(x => x.name === CFG.apk);
-    if (a) document.getElementById("size").textContent = (a.size / 1048576).toFixed(1) + " MB";
-  }).catch(() => {});
-
-// live countdown in the phone preview
 let mins = 10 * 60 + 36;
 setInterval(() => {
   mins = mins > 1 ? mins - 1 : 10 * 60 + 36;
